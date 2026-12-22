@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Segredos e configuração local
+.env
+.env.local
+.claude/settings.local.json
+
+# Gerados pelo pipeline em uso (cada usuário tem os seus)
+.pipeline/
+pipeline_registros/
+*.db-journal
+*.md.tmp
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

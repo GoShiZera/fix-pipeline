@@ -1,0 +1,7 @@
+{
+  "comando_testes": null,
+  "permitir_sem_testes": false,
+  "max_tentativas_testes": 5,
+  "max_rodadas_critica": 3,
+  "timeout_testes_seg": 900
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "registros": {
+      "command": "python",
+      "args": ["mcp_server/server.py"],
+      "env": {
+        "REGISTROS_BANCO": "${REGISTROS_BANCO:-local}",
+        "REGISTROS_ARQUIVO": "${REGISTROS_ARQUIVO:-}",
+        "DATABASE_URL": "${DATABASE_URL:-}"
+      }
+    }
+  }
+}
