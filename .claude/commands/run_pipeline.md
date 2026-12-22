@@ -20,6 +20,15 @@ Se o relato estiver vazio, peça ao usuário que descreva o bug e pare.
 1. Rode `python .claude/hooks/pipeline_estado.py iniciar`. A saída JSON traz `run_dir` (o
    diretório da execução, chamado abaixo de `<execução>`) e `max_rodadas_critica`.
 2. Salve o relato, sem alterações, em `<execução>/pedido.md` com a ferramenta Write.
+3. Identifique o **idioma do usuário** e grave em `<execução>/idioma.txt`, uma linha no formato
+   `<código> (<nome do idioma>)`, por exemplo `pt-BR (português)`, `en (English)`, `es (español)`.
+   - Considere apenas as frases escritas pelo próprio usuário. Ignore código, stack traces,
+     mensagens de erro, logs, nomes de arquivos e trechos colados, que muitas vezes estão em inglês
+     mesmo quando o usuário escreve em outro idioma.
+   - Se houver mistura, use o idioma da maior parte das frases do usuário. Se não for possível
+     identificar, use `pt-BR (português)`.
+
+   Este é o idioma da **entrega final**: os artefatos do Engenheiro e a sua mensagem final ao usuário.
 
 ## 2. Análise
 Acione o subagente **analista** (Agent, `subagent_type: analista`) informando `<execução>` e o
@@ -39,9 +48,10 @@ Se as rodadas se esgotarem sem aprovação, **não** acione o Engenheiro: finali
 apresente ao usuário o último plano, a última crítica e os pontos não resolvidos.
 
 ## 4. Engenharia
-Acione **engenheiro** com `<execução>` e os arquivos `pedido.md`, `relatorio_analise.md`, o plano
-aprovado e a crítica que o aprovou. O próprio Engenheiro decide pelo relato se o modo é `codigo`
-(padrão) ou `prompt`.
+Acione **engenheiro** com `<execução>` e os arquivos `pedido.md`, `idioma.txt`,
+`relatorio_analise.md`, o plano aprovado e a crítica que o aprovou. Informe também o idioma
+explicitamente na mensagem (ex.: "Idioma da entrega: en (English)"). O próprio Engenheiro decide
+pelo relato se o modo é `codigo` (padrão) ou `prompt`.
 
 Se ele responder `STATUS: PLANO_INVIAVEL`, volte ao passo 3 com o impedimento descrito como
 feedback ao Planejador (conta como uma rodada). Respeite o limite de rodadas.
@@ -56,6 +66,11 @@ Rode `python .claude/hooks/pipeline_estado.py status` e leia `testes.resultado`
 
 ## 6. Finalizar
 Rode `python .claude/hooks/pipeline_estado.py finalizar` (sempre, mesmo em caso de falha).
+
+Escreva a mensagem final **no idioma de `<execução>/idioma.txt`**, inclusive quando a entrega
+for bloqueada ou as rodadas se esgotarem. Os artefatos intermediários (relatório, planos,
+críticas) são internos e ficam em português; ao citá-los, resuma o conteúdo no idioma do usuário.
+Caminhos, nomes de código e mensagens de erro ficam como estão.
 
 Apresente ao usuário, de forma curta:
 - resultado (entregue / bloqueado e por quê);

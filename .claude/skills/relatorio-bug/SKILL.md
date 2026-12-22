@@ -7,7 +7,8 @@ description: Formato padronizado de relatórios de bug do pipeline de correção
 
 Estes relatórios são lidos por outros agentes (Planejador, Crítico, Engenheiro) e por pessoas.
 Para que qualquer IA consiga interpretá-los sem ambiguidade, **siga o modelo literalmente**:
-mesmo cabeçalho YAML, mesmos títulos de seção, na mesma ordem, sem renomear nem omitir.
+mesmo cabeçalho YAML, mesmas seções, na mesma ordem, sem omitir nenhuma. Os títulos são os do
+modelo; só no relatório de log (variante B) eles são traduzidos para o idioma do usuário (regra 7).
 Se uma informação não existir, escreva `Não identificado` e explique o porquê; nunca apague a seção.
 
 Há duas variantes:
@@ -31,7 +32,14 @@ Há duas variantes:
    - `alta`: funcionalidade principal quebrada sem contorno.
    - `media`: funcionalidade quebrada com contorno, ou erro em caso de borda relevante.
    - `baixa`: problema cosmético ou de impacto mínimo.
-7. Escreva em português. Nomes de código (variáveis, funções, mensagens de erro) ficam como estão no código.
+7. **Idioma:**
+   - Variante A (interna, lida por outros agentes): em português.
+   - Variante B (entrega ao usuário): no idioma de `<execução>/idioma.txt`, que é o idioma do relato
+     original. Traduza também os títulos de seção e os rótulos em negrito do modelo, mantendo a mesma
+     ordem e o mesmo significado (ex.: em inglês, `## Problem`, `## Cause`, `## Risk`, `**Summary for the database:**`).
+   - Em qualquer variante ficam como estão: as chaves e os valores fixos do cabeçalho YAML
+     (`tipo`, `severidade: alta`, `resultado_testes: passou`), caminhos e nomes de código
+     (variáveis, funções, comandos, mensagens de erro).
 
 ---
 
@@ -121,10 +129,14 @@ Gerado **somente quando o Engenheiro altera código**. No modo "apenas prompt" e
 As seções Problema, Causa, Risco e Solução têm um campo **Resumo para o banco**: texto curto
 (até ~500 caracteres, sem Markdown) que é exatamente o que vai para `registrar_alteracoes`.
 
+O modelo abaixo está em português. **Escreva o relatório no idioma da entrega** (regra 7),
+incluindo títulos e rótulos; só o cabeçalho YAML permanece igual ao modelo.
+
 ~~~markdown
 ---
 tipo: relatorio_log
 execucao: <id da execução>
+idioma: <código de idioma.txt, ex.: pt-BR, en, es>
 data: <AAAA-MM-DD HH:MM>
 titulo: <resumo do bug em uma linha>
 severidade: <critica|alta|media|baixa>

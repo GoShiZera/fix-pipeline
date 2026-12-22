@@ -4,6 +4,7 @@ Estado do pipeline (tudo dentro de `.pipeline/`, na raiz do projeto):
     .pipeline/.ativo                       -> JSON com a execução em andamento
     .pipeline/execucoes/<id>/              -> artefatos de uma execução
         pedido.md                          -> relato original do usuário
+        idioma.txt                         -> idioma do usuário (idioma da entrega final)
         relatorio_analise.md               -> Analista
         plano_vN.md / critica_vN.md        -> Planejador / Crítico
         modo_engenheiro.txt                -> "codigo" ou "prompt"

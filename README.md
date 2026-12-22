@@ -71,7 +71,13 @@ e `pipeline_registros/` (banco de registros).
 ```
 /run_pipeline O total do carrinho fica negativo quando aplico dois cupons
 /run_pipeline O login falha com e-mail em maiúsculas. Apenas gere o prompt, não altere o código.
+/run_pipeline The cart total goes negative with two coupons. Just give me the prompt.
 ```
+
+**Idioma:** a entrega final (relatório de log ou prompt do Engenheiro, registro no banco e a
+mensagem final) sai no mesmo idioma em que o bug foi relatado. Código, stack traces e mensagens de
+erro colados no relato não contam para essa detecção. Os artefatos intermediários (análise, planos e
+críticas) são internos e ficam em português.
 
 ## Registros de alterações
 
